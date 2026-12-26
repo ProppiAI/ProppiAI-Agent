@@ -23,4 +23,4 @@ Resolve the property and relevant work from permitted reads and returned IDs. As
 4. Bind acceptance and task approval to the reviewed token/revision. If the content, recipient, destination or revision changes, read and review the new state before approval. Use the operation-specific approval tool matching the saved action type.
 5. Read the recorded outcome. Report preparing, review required, queued, failed or uncertain accurately. On timeout or an uncertain external effect, inspect existing work before retrying; avoid duplicate uploads, notices or listings.
 
-Finish with the achieved result, the returned property/work link, relevant sources and any decision still needed. A proposed next step is not completed work. Use supplied-information skills when disconnected; do not claim account access or unavailable payments, contractor dispatch, or rental publication.
+Finish with the achieved result, the returned property/work link, relevant sources and any decision still needed. A proposed next step is not completed work. Use supplied-information skills when disconnected; do not claim account access or unavailable payments or contractor dispatch.

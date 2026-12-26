@@ -4,7 +4,58 @@ Each entry belongs to the named package version. A version entry is not proof of
 
 ## [Unreleased]
 
-Not yet in a published version.
+## [1.2.0]
+
+### Added
+
+- The connected workflow now covers New Zealand rental listings on Trade Me as well as sale listings. Earlier versions said rental approval and publication were blocked. Publishing needs the owner's own connected Trade Me account with Residential for Rent permission, and the owner's explicit approval of the exact listing.
+- Documented installing offline skills and connecting to `https://agents.proppi.ai/api/mcp` from Antigravity and other Agent Skills / generic MCP hosts in `README.md`.
+- The service can list a member's waiting reminders (`proppi_list_reminders`) and cancel one (`proppi_cancel_reminder`). Cancelling keeps the calendar entry and says if a notification had already gone out.
+- The service can mark a member's own request as done (`proppi_complete_task`), with an optional note on what was sorted. Task results now say whether a task can be closed this way (`canComplete`). Work that Proppi prepares is refused.
+- The service can schedule a reminder again: `proppi_create_reminder` sends the member a Proppi notification and an email at the date and time they choose. This replaces the 1.1.3 note that the service does not offer the tool, and the 1.1.2 tool of that name, which only saved a calendar entry. A time that has already passed is refused.
+- The service can save a member's answers to what a tax summary could not read, so an assistant no longer has to send them to the Proppi app: leaving a document out (`proppi_set_tax_summary_document`), whether two lookalike charges are one payment (`proppi_decide_tax_summary_duplicate`), rent received with no statement (`proppi_state_tax_year_rent`), and a bill's missing date or total (`proppi_record_bill_date`, `proppi_record_bill_total`). The connected workflow reference says to save only what the user answers and to re-read the summary afterwards. It records MCP catalog `20261226.b179737f`.
+
+### Fixed
+
+- Accepting a Healthy Homes or Inbox-to-Done result now delivers the reminders it creates. Reminders created by an earlier acceptance through the assistant were saved but not sent. Check `proppi_list_reminders` for any you rely on, and set a missing one again.
+- The connected workflow reference said that accepting listing copy clears an earlier approval. The service accepts copy only while the listing is a draft, and the reference now says to return the listing to draft first.
+- The connected workflow reference now says plainly that campaigns and Trade Me listings are for New Zealand properties only.
+- `proppi_answer_task_clarification` takes a lease end date as `lease_expiry`. A date given only in the text did not reach the rental renewal notice.
+
+### Breaking changes
+
+- None in the package: no skill, file or installation route was removed.
+- The service already treats `proppi_create_reminder` differently: the same call now sends the member a Proppi notification and an email. The desktop companion in 1.1.2 still says that it sets no reminder, so update it.
+
+### Compatibility
+
+- Same service and installation routes as 1.1.3, from the repository's default branch `main`. The connected workflow reference was reviewed against MCP catalog `20261226.b179737f`; available tools still depend on the deployed service and account permissions.
+
+### Upgrade action
+
+- Update the official marketplace source (on `main`) and the installed desktop companion; people who stay on 1.1.2 get wrong guidance about reminders and rental listings. Refresh the client's discovered tools if its catalog is stale. No reconnection is needed.
+
+## [1.1.3]
+
+### Added
+
+- No new skills.
+
+### Fixed
+
+- The service no longer offers `proppi_create_reminder`; `proppi_create_event` is the one calendar tool and saves an all-day entry without changing an existing one. The connected workflow reference now says that a personal or property entry with the same title and date, or a document entry with the same title, is refused with nothing saved, so the assistant does not report it as added, and that a personal entry cannot also name a property or document. It records MCP catalog `20261126.82f2c0a9`.
+
+### Breaking changes
+
+- None in the package: no skill, file or installation route was removed. The service already offers `proppi_create_event` as its only calendar tool and refuses a conflicting entry with nothing saved; this version's reference tells the assistant so.
+
+### Compatibility
+
+- Same service and installation routes as 1.1.2, from the repository's default branch `main`. The connected workflow reference was reviewed against MCP catalog `20261126.82f2c0a9`; available tools still depend on the deployed service and account permissions.
+
+### Upgrade action
+
+- Update the official marketplace source (on `main`) and the installed desktop companion. Refresh the client's discovered tools if its catalog is stale. No reconnection is needed.
 
 ## [1.1.2]
 

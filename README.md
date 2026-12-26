@@ -22,7 +22,7 @@ Run `node verify.mjs --install` to check the required manifests, client metadata
 
 ## Add it directly
 
-Choose a supported route and install the current official source. You do not need a particular version or to make this repository your project workspace. The package currently declares version **1.1.2**; this is informational and does not require a matching tag or Release.
+Choose a supported route and install the current official source. You do not need a particular version or to make this repository your project workspace. The package currently declares version **1.2.0**; this is informational and does not require a matching tag or Release.
 
 ### Terminal marketplace
 
@@ -41,6 +41,8 @@ claude plugin install proppi-agent@proppi-agent
 
 An assistant can select a readable public SHA using Codex's `--ref` option or Claude Code's `#` Git ref suffix. This is optional; record the source used without turning version selection into another setup step. Review the client's marketplace auto-update settings when upgrading.
 
+For Antigravity or any other Agent Skills-compatible host that does not use a plugin marketplace CLI, clone or copy `plugins/proppi-agent/skills/{proppi-workflow,proppi-evidence-brief}` into your local `.agents/skills/` directory after verifying with `node verify.mjs --install`.
+
 ### Workspace marketplace
 
 An administrator can import `https://github.com/ProppiAI/ProppiAI-Agent` through **Admin > Plugins > Add > Import marketplace**, leaving Path empty. Use the default source ref, or its readable full public SHA to hold that snapshot. The administrator controls workspace updates; this does not give each member an independent version choice.
@@ -57,9 +59,9 @@ For Claude Code, after adding the marketplace above:
 claude plugin install proppi-agent-desktop@proppi-agent
 ```
 
-For Codex, select **Proppi Agent Desktop** from the registered marketplace in `/plugins`. Keep an existing working Proppi connection and refresh its tool catalog when needed. Confirm **proppi-account-workflow** actually loads. Installing the offline package alone does not install the companion.
+For Codex, select **Proppi Agent Desktop** from the registered marketplace in `/plugins`. For Antigravity or generic remote-MCP hosts, connect to `https://agents.proppi.ai/api/mcp` with OAuth in your MCP settings and load `plugins/proppi-agent-desktop/skills/proppi-account-workflow`. Keep an existing working Proppi connection and refresh its tool catalog when needed. Confirm **proppi-account-workflow** actually loads. Installing the offline package alone does not install the companion.
 
-The connected skill guides document evidence, prepared briefs, tasks, sourced property creation and reviewed Trade Me sale listing work. It follows the host's actual tool schemas, separates internal preparation from external approval, and checks recorded outcomes. Accounting payments, contractor dispatch and complete rental publication are not supplied by this package.
+The connected skill guides document evidence, prepared briefs, tasks, sourced property creation and reviewed Trade Me sale and rental listing work. It follows the host's actual tool schemas, separates internal preparation from external approval, and checks recorded outcomes. Accounting payments and contractor dispatch are not supplied by this package.
 
 Check installed names, version and skill availability first. Account access and real property actions require a separate, explicit request. Do not use an account search or business action as an installation check. Review the proposed target, changes and consequences before approving an external action.
 
